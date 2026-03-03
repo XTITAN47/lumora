@@ -1,0 +1,80 @@
+# Environments
+.env
+.env.*
+!.env.example
+!.env.template
+
+# Node / Next.js (frontend)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+.next/
+out/
+build/
+dist/
+
+# Java / Maven / Spring Boot (lecturelens)
+target/
+*.jar
+*.war
+*.ear
+*.class
+.mvn/
+!/.mvn/wrapper/maven-wrapper.jar
+
+# Python (ai_service)
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+# removed lib/ to not ignore frontend/lib
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+venv/
+.venv/
+ENV/
+
+# IDEs and Editors
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Logs and databases
+logs/
+*.log
+*.sqlite
+
+# Python caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# SQLite databases
+*.db
