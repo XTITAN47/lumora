@@ -1,31 +1,48 @@
 "use client";
 
 import { useState } from 'react';
+import { useRouter } from 'next/navigation';
+import { register } from '../../../lib/api/auth';
+import { signIn } from 'next-auth/react';
 import Link from 'next/link';
 
 export default function RegisterPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [error, setError] = useState('');
+  const router = useRouter();
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-
-    // Registration will be implemented later.
-    console.log({
-      email,
-      password,
-    });
+    try {
+      await register({ email, password });
+      const res = await signIn('credentials', {
+        redirect: false,
+        email,
+        password,
+      });
+      if (res?.error) {
+        setError('Registration succeeded, but login failed.');
+      } else {
+        router.push('/jobs');
+        router.refresh();
+      }
+    } catch (err: any) {
+      setError(err.message || 'Registration failed');
+    }
   };
 
   return (
     <div>
       <div className="flex flex-col items-center justify-center mb-10">
-         <img src="/mark-mono-white.svg" alt="Lumora Logo" className="w-12 h-12 mb-6 invert opacity-90" />
+         <img src="/mark-mono-white.svg" alt="LectureLens Logo" className="w-12 h-12 mb-6 invert opacity-90" />
          <h2 className="text-center text-3xl font-bold tracking-tight text-zinc-900">Create an account</h2>
-         <p className="mt-2 text-center text-sm text-zinc-500">Join Lumora today</p>
+         <p className="mt-2 text-center text-sm text-zinc-500">Join LectureLens today</p>
       </div>
 
       <form className="space-y-6" onSubmit={handleSubmit}>
+        {error && <div className="text-red-600 bg-red-50 p-4 rounded-xl text-sm font-medium border border-red-100">{error}</div>}
+        
         <div className="space-y-5">
           <div>
             <label className="block text-sm font-semibold text-zinc-900 mb-2">Email address</label>

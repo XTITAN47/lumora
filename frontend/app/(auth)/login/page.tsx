@@ -1,33 +1,43 @@
 "use client";
 
 import { useState } from 'react';
+import { useRouter } from 'next/navigation';
+import { signIn } from 'next-auth/react';
 import Link from 'next/link';
 
 export default function LoginPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [error, setError] = useState('');
+  const router = useRouter();
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-
-    // Authentication will be implemented later.
-    console.log({
+    const res = await signIn('credentials', {
+      redirect: false,
       email,
       password,
     });
+    
+    if (res?.error) {
+      setError('Invalid credentials');
+    } else {
+      router.push('/jobs');
+      router.refresh();
+    }
   };
 
   return (
     <div>
       <div className="flex flex-col items-center justify-center mb-10">
-         <img src="/mark-mono-white.svg" alt="Lumora Logo" className="w-12 h-12 mb-6 invert opacity-90" />
+         <img src="/mark-mono-white.svg" alt="LectureLens Logo" className="w-12 h-12 mb-6 invert opacity-90" />
          <h2 className="text-center text-3xl font-bold tracking-tight text-zinc-900">Sign in</h2>
-         <p className="mt-2 text-center text-sm text-zinc-500">Welcome back to Lumora</p>
+         <p className="mt-2 text-center text-sm text-zinc-500">Welcome back to LectureLens</p>
       </div>
 
       <div className="space-y-4 mb-6">
         <button
-          type="button"
+          onClick={() => signIn('google', { callbackUrl: '/jobs' })}
           className="w-full flex items-center justify-center py-3.5 px-4 rounded-xl text-sm font-bold text-zinc-700 bg-white border border-zinc-200 hover:bg-zinc-50 hover:scale-[1.02] transition-all shadow-sm"
         >
           <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google" className="w-5 h-5 mr-3" />
@@ -45,6 +55,8 @@ export default function LoginPage() {
       </div>
 
       <form className="space-y-6" onSubmit={handleSubmit}>
+        {error && <div className="text-red-600 bg-red-50 p-4 rounded-xl text-sm font-medium border border-red-100">{error}</div>}
+        
         <div className="space-y-5">
           <div>
             <label className="block text-sm font-semibold text-zinc-900 mb-2">Email address</label>
