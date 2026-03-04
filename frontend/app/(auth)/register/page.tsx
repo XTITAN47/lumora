@@ -35,9 +35,9 @@ export default function RegisterPage() {
   return (
     <div>
       <div className="flex flex-col items-center justify-center mb-10">
-         <img src="/mark-mono-white.svg" alt="LectureLens Logo" className="w-12 h-12 mb-6 invert opacity-90" />
+         <img src="/mark-mono-white.svg" alt="Lumora Logo" className="w-12 h-12 mb-6 invert opacity-90" />
          <h2 className="text-center text-3xl font-bold tracking-tight text-zinc-900">Create an account</h2>
-         <p className="mt-2 text-center text-sm text-zinc-500">Join LectureLens today</p>
+         <p className="mt-2 text-center text-sm text-zinc-500">Join Lumora today</p>
       </div>
 
       <form className="space-y-6" onSubmit={handleSubmit}>

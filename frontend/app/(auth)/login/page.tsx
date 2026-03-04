@@ -30,9 +30,9 @@ export default function LoginPage() {
   return (
     <div>
       <div className="flex flex-col items-center justify-center mb-10">
-         <img src="/mark-mono-white.svg" alt="LectureLens Logo" className="w-12 h-12 mb-6 invert opacity-90" />
+         <img src="/mark-mono-white.svg" alt="Lumora Logo" className="w-12 h-12 mb-6 invert opacity-90" />
          <h2 className="text-center text-3xl font-bold tracking-tight text-zinc-900">Sign in</h2>
-         <p className="mt-2 text-center text-sm text-zinc-500">Welcome back to LectureLens</p>
+         <p className="mt-2 text-center text-sm text-zinc-500">Welcome back to Lumora</p>
       </div>
 
       <div className="space-y-4 mb-6">
