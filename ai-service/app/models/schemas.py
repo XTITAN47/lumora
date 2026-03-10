@@ -1,5 +1,7 @@
 from pydantic import BaseModel
 from enum import Enum
+from typing import List
+
 
 class SourceType(str, Enum):
     UPLOAD = "UPLOAD"
@@ -38,3 +40,31 @@ class ProgressPayload(BaseModel):
 
 class FailPayload(BaseModel):
     errorMessage: str
+
+
+class ArtifactKind(str, Enum):
+    AUDIO = "AUDIO"
+    FRAMES = "FRAMES"
+    TRANSCRIPT = "TRANSCRIPT"
+    VISION_OCR = "VISION_OCR"
+    FUSED = "FUSED"
+    SEGMENTS = "SEGMENTS"
+
+
+class ArtifactPayload(BaseModel):
+    kind: ArtifactKind
+    s3Key: str
+
+
+class CompletePayload(BaseModel):
+    notesMarkdown: str
+    citations: List[Citation]
+
+
+class SqsMessage(BaseModel):
+    jobId: str
+    userId: str
+    sourceType: SourceType
+    sourceRef: str
+    mode: NoteMode
+    s3Bucket: str
