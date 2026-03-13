@@ -1,4 +1,4 @@
-package com.v1.lecturelens;
+package com.lecturelens.orchestrator;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;

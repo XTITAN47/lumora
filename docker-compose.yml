@@ -11,9 +11,24 @@ services:
       TZ: UTC
     volumes:
       - pgdata:/var/lib/postgresql/data
+    ports:
+      - "5555:5432"
+
+  localstack:
+    image: localstack/localstack:3.0.0
+    restart: always
+    ports:
+      - "4566:4566"
+    environment:
+      - SERVICES=s3,sqs
+      - DEFAULT_REGION=us-east-1
+      - AWS_ACCESS_KEY_ID=test
+      - AWS_SECRET_ACCESS_KEY=test
+    volumes:
+      - "${LOCALSTACK_VOLUME_DIR:-./.localstack}:/var/lib/localstack"
 
   orchestrator:
-    build: ./lecturelens
+    build: ./spring-backend
     restart: always
     ports:
       - "8080:8080"
@@ -25,25 +40,27 @@ services:
       - JWT_SECRET=${JWT_SECRET}
       - INTERNAL_SECRET=${INTERNAL_SECRET}
       - CORS_ORIGIN=${FRONTEND_URL}
-      - AWS_REGION=${AWS_REGION}
-      - AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID}
-      - AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY}
-      - S3_BUCKET=${S3_BUCKET}
-      - SQS_QUEUE_URL=${SQS_QUEUE_URL}
+      - AWS_REGION=us-east-1
+      - AWS_ACCESS_KEY_ID=test
+      - AWS_SECRET_ACCESS_KEY=test
+      - S3_BUCKET=lecturelens-dev
+      - SQS_QUEUE_URL=http://sqs.us-east-1.localstack:4566/000000000000/notes-jobs-queue
+      - AWS_ENDPOINT_URL=http://localstack:4566
 
     depends_on:
       - postgres
 
   ai_service:
-    build: ./ai_service
+    build: ./ai-service
     restart: always
     environment:
       - INTERNAL_SECRET=${INTERNAL_SECRET}
-      - AWS_REGION=${AWS_REGION}
-      - AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID}
-      - AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY}
-      - S3_BUCKET=${S3_BUCKET}
-      - SQS_QUEUE_URL=${SQS_QUEUE_URL}
+      - AWS_REGION=us-east-1
+      - AWS_ACCESS_KEY_ID=test
+      - AWS_SECRET_ACCESS_KEY=test
+      - S3_BUCKET=lecturelens-dev
+      - SQS_QUEUE_URL=http://sqs.us-east-1.localstack:4566/000000000000/notes-jobs-queue
+      - AWS_ENDPOINT_URL=http://localstack:4566
       - OPENAI_API_KEY=${OPENAI_API_KEY}
       - TAVILY_API_KEY=${TAVILY_API_KEY}
       - SPRING_BASE_URL=http://orchestrator:8080
