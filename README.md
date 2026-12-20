@@ -303,7 +303,11 @@ INTERNAL_SECRET=another_random_secret
 FRONTEND_URL=http://localhost:3000
 OPENAI_API_KEY=sk-...
 TAVILY_API_KEY=tvly-...
+# Optional proxy for YouTube downloads, e.g. http://user:pass@host:port
+YTDLP_PROXY=
 ```
+
+For running the backend outside Docker, copy `spring-backend/.env.example` to `spring-backend/.env` and fill it in. All `.env` files are git-ignored, so secrets never end up in the repository.
 
 Create `frontend/.env.local`:
 

@@ -19,9 +19,12 @@ def download_source(job_id: str, source_type: str, source_ref: str, bucket: str,
 
     if source_type == "YOUTUBE":
         logger.info("Downloading YouTube video: %s", source_ref)
-        command = [
-            "yt-dlp",
-            "--proxy", "http://pyakmysa:yjy4thrifm6c@31.59.20.176:6754/",
+        command = ["yt-dlp"]
+        # Optional proxy (e.g. "http://user:pass@host:port"), read from the
+        # YTDLP_PROXY environment variable so credentials never live in code.
+        if settings.ytdlp_proxy:
+            command += ["--proxy", settings.ytdlp_proxy]
+        command += [
             "--impersonate", "chrome",
             "--extractor-args", "youtube:player_client=ios,android,web",
             "-f", "b",

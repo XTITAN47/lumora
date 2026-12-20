@@ -11,6 +11,7 @@ class Settings(BaseSettings):
     spring_base_url: str = "http://localhost:8080"
     openai_api_key: str = ""
     tavily_api_key: str = ""
+    ytdlp_proxy: str = ""
     temp_dir: str = os.path.join(tempfile.gettempdir(), "lecturelens")
     
     aws_access_key_id: str | None = None
