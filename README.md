@@ -4,6 +4,8 @@
 
 Upload a lecture recording (or paste a YouTube link), pick how deep you want the notes to go, and Lumora listens to the audio, reads the slides on screen, organises everything into topics and produces Markdown notes with citations, ready to read in the browser or export as PDF.
 
+**Live demo: [lumora-v1-ashy.vercel.app](https://lumora-v1-ashy.vercel.app/)**
+
 > Internal codename: **LectureLens** (you will see this name in package names and config).
 
 ---
